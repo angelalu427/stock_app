@@ -1,0 +1,79 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Portfolio
+{% endblock %}
+
+{% block main %}
+  <p>You have <span class="red">{{ holdings_count }}</span> holdings.</p>
+  <table>
+    <thead>
+      <tr>
+        <th>Symbol</th>
+        <th class="left-align">Company</th>
+        <th>Shares</th>
+        <th>Average Cost</th>
+        <th>Current Price</th>
+        <th>Total Value</th>
+        <th colspan="2">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% if holdings %}
+        {% for holding in holdings %}
+        <tr>
+          <td>
+            <a href="{{ url_for('show_holding_transactions', symbol=holding.symbol) }}">
+              {{ holding.symbol }}
+            </a>
+            </form>
+          </td>
+          <td class="left-align">{{ holding.name }}</td>
+          <td>{{ holding.shares }}</td>
+          <td>{{ holding.average_cost | usd }}</td>
+          <td>{{ holding.price | usd }}</td>
+          <td>{{ holding.total_value | usd }}</td>
+          <td>
+            <form action="{{ url_for('buy') }}" method="GET">
+              <input type="hidden" name="symbol" value="{{ holding.symbol }}">
+              <button type="submit" class="btn-green">Buy</button>
+            </form>
+          </td>
+          <td>
+            <form action="{{ url_for('sell') }}" method="GET">
+              <input type="hidden" name="symbol" value="{{ holding.symbol }}">
+              <button type="submit" class="btn-red">Sell</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      {% else %}
+        <tr>
+          <td colspan="7">You have no holdings.</td>
+        </tr>
+      {% endif %}
+    </tbody>
+    <tfoot>
+      <tr>
+        <td colspan="4"></td>
+        <th>Cash</th>
+        <th class="right-align">{{ cash | usd }}</th>
+      </tr>
+      <tr>
+        <td colspan="4"></td>
+        <th>Total</td>
+        <th class="right-align">{{ total | usd }}</th>
+      </tr>
+    </tfoot>
+  </table>
+
+  <div class="pagination">
+    {% if current_page > 1 %}
+      <a href="{{ url_for('show_portfolio', page=current_page - 1) }}">Previous</a>
+    {% endif %}
+    <span>Page {{ current_page }} of {{ total_pages }}</span>
+    {% if current_page < total_pages %}
+      <a href="{{ url_for('show_portfolio', page=current_page + 1) }}">Next</a>
+    {% endif %}
+  </div>
+{% endblock%}

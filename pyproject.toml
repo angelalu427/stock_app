@@ -1,0 +1,19 @@
+[tool.poetry]
+name = "stocks"
+version = "0.1.0"
+description = ""
+authors = ["Xiran Lu <xlu92427@gmail.com>"]
+readme = "README.md"
+
+[tool.poetry.dependencies]
+python = "^3.12"
+flask = "^3.1.0"
+requests = "^2.32.3"
+bcrypt = "^4.2.1"
+psycopg2 = "^2.9.10"
+flask-caching = "^2.3.0"
+
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"

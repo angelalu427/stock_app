@@ -1,0 +1,30 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Sell
+{% endblock %}
+
+{% block main %}
+    <form action="{{ url_for('sell') }}" method="post">
+      <div>
+        <label for="symbol">Symbol:</label>
+        <select name="symbol" required>
+          <option disabled {% if not symbol %}selected{% endif %} value="">Symbol</option>
+          {% for holding in holdings %}
+            <option value="{{ holding.symbol }}" {% if symbol and symbol == holding.symbol %}selected{% endif %}>
+              {{ holding.symbol }}
+            </option>
+          {% endfor %}
+        </select>
+      </div>
+      <div>
+        <label for="shares">Shares:</label>
+        <input type="number" {% if symbol %}autofocus{% endif %} min="1" name="shares" id="shares" placeholder="Shares" value="{{ shares }}" required>
+      </div>
+      <div id="memo">
+        <label for="memo" id="memo">Memo (optional):</label>
+        <textarea name="memo" id="memo" placeholder="Memo (max 250 characters)" maxlength="250" rows="5" cols="40">{{ memo }}</textarea>
+      </div>
+      <button class="btn-red" type="submit">Sell</button>
+    </form>
+{% endblock %}

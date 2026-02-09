@@ -1,0 +1,64 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    History
+{% endblock %}
+
+{% block main %}
+  <p>You have <span class="red">{{ total_transactions_count }}</span> transaction records.</p>
+  <table>
+    <thead>
+      <tr>
+        <th>Symbol</th>
+        <th>Price</th>
+        <th>Shares</th>
+        <th>Total Amount</th>
+        <th>Type</th>
+        <th>Transacted At</th>
+        <th>Memo (max 250 characters)</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+      <tbody>
+        {% if transactions %}
+          {% for transaction in transactions %}
+            <tr>
+              <td>{{ transaction.symbol }}</td>
+              <td>{{ transaction.price | usd }}</td>
+              <td>{{ transaction.shares }}</td>
+              <td>{{ (transaction.price * transaction.shares) | usd }}</td>
+              <td>{{ transaction.transact_type }}</td>
+              <td>{{ transaction.transacted.strftime('%Y-%m-%d %H:%M:%S') }}</td>
+              <td>
+                <form action="{{ url_for('update_transaction_memo', transaction_id=transaction.id) }}" method="post">
+                  <input type="text" name="memo" value="{{ transaction.memo }}" maxlength="250">
+                  <input type="hidden" name="next" value="{{ request.url }}">
+                  <button type="submit" class="btn-blue">Update Memo</button>
+                </form>
+              </td>
+              <td>
+                <form action="{{ url_for('delete_transaction', transaction_id=transaction.id) }}" method="post" style="display:inline;">
+                  <input type="hidden" name="next" value="{{ request.url }}">
+                  <button type="submit" class="btn-red">Delete</button>
+                </form>
+              </td>
+            </tr>
+          {% endfor %}
+        {% else %}
+          <tr>
+            <td colspan="8">You have no transactions.</td>
+          </tr>
+        {% endif %}
+      </tbody>
+  </table>
+
+  <div class="pagination">
+    {% if current_page > 1 %}
+      <a href="{{ url_for('show_all_transactions', page=current_page - 1) }}">Previous</a>
+    {% endif %}
+    <span>Page {{ current_page }} of {{ total_pages }}</span>
+    {% if current_page < total_pages %}
+      <a href="{{ url_for('show_all_transactions', page=current_page + 1) }}">Next</a>
+    {% endif %}
+  </div>
+{% endblock %}

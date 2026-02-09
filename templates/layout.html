@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="initial-scale=1, width=device-width">
+
+    <link href="/static/images/favicon.ico" rel="icon">
+    <link href="/static/stylesheets/styles.css" rel="stylesheet">
+
+    <title>My Stocks: {% block title %}{% endblock %}</title>
+  </head>
+
+  <body>
+    <nav>
+      <div class="nav-container">
+        <a class="navbar-brand" href="{{ url_for('show_portfolio') }}">
+          <span class="red">My</span><span class="blue"> $</span><span class="red">t</span><span class="yellow">o</span><span class="green">c</span><span class="purple">k</span><span class="pink">s</span>
+        </a>
+        <div class="nav-links">
+          {% if session.get("user_id") %}
+            <ul class="left-nav">
+              <li><a href="{{ url_for('quote') }}">Quote</a></li>
+              <li><a href="{{ url_for('buy') }}">Buy</a></li>
+              <li><a href="{{ url_for('sell') }}">Sell</a></li>
+              <li><a href="{{ url_for('show_all_transactions') }}">History</a></li>
+            </ul>
+            <ul class="right-nav">
+              <li><a href="{{ url_for('logout') }}">Log Out</a></li>
+            </ul>
+          {% else %}
+            <ul class="right-nav">
+              <li><a href="{{ url_for('register') }}">Register</a></li>
+              <li><a href="{{ url_for('login') }}">Log In</a></li>
+            </ul>
+          {% endif %}
+        </div>
+      </div>
+    </nav>
+    <header>
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          {% for category, message in messages %}
+            <div class="flash {{ category }}">
+              {{ message }}
+            </div>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
+    </header>
+    <main>
+      {% block main %}
+      {% endblock %}
+    </main>
+  </body>
+</html>
